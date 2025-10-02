@@ -91,7 +91,7 @@ class sync_tool_grades extends adhoc_task {
                         if ($grade = grade_get_course_grade($user->get_localid(), $resource->courseid)) {
                             $grademax = floatval($grade->item->grademax);
                             $dategraded = $grade->dategraded;
-                            $grade = $grade->grade;
+                            $grade = isset($grade->grade) ? floatval($grade->grade) : null;
                         }
                     } else if ($context->contextlevel == CONTEXT_MODULE) {
                         $cm = get_coursemodule_from_id(false, $context->instanceid, 0, false, MUST_EXIST);
@@ -114,7 +114,7 @@ class sync_tool_grades extends adhoc_task {
                                 $grademax = floatval($grades->items[0]->grademax);
                             }
                             $dategraded = $grade->dategraded;
-                            $grade = $grade->grade;
+                            $grade = isset($grade->grade) ? grade_floatval($grade->grade) : null;
                         }
                     }
 
